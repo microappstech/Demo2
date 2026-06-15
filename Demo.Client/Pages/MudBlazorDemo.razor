@@ -1,0 +1,960 @@
+@page "/mudblazor-demo"
+
+<PageTitle>MudBlazor Component Demo</PageTitle>
+
+<MudText Typo="Typo.h3" Class="mb-2">MudBlazor Component Showcase</MudText>
+<MudText Typo="Typo.subtitle1" Class="mb-6 mud-text-secondary">A complete demo of all major MudBlazor components</MudText>
+
+<!-- ===================== BUTTONS ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.TouchApp" Class="mr-2" />Buttons</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudButton – Variants</MudText>
+    <MudStack Row Wrap="Wrap.Wrap" Spacing="2" Class="mb-3">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary">Primary Filled</MudButton>
+        <MudButton Variant="Variant.Outlined" Color="Color.Secondary">Secondary Outlined</MudButton>
+        <MudButton Variant="Variant.Text" Color="Color.Info">Text Info</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Success">Success</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Warning">Warning</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Error">Error</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Dark">Dark</MudButton>
+        <MudButton Variant="Variant.Filled" Disabled>Disabled</MudButton>
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudButton – Sizes &amp; Icons</MudText>
+    <MudStack Row Wrap="Wrap.Wrap" Spacing="2" Class="mb-3">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" StartIcon="@Icons.Material.Filled.Save">Small</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" StartIcon="@Icons.Material.Filled.Edit">Medium</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" EndIcon="@Icons.Material.Filled.Send">Large</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Secondary" FullWidth>Full Width</MudButton>
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudIconButton</MudText>
+    <MudStack Row Spacing="1">
+        <MudIconButton Icon="@Icons.Material.Filled.Home" Color="Color.Primary" />
+        <MudIconButton Icon="@Icons.Material.Filled.Favorite" Color="Color.Error" />
+        <MudIconButton Icon="@Icons.Material.Filled.Settings" Color="Color.Default" />
+        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Warning" Variant="Variant.Filled" />
+        <MudIconButton Icon="@Icons.Material.Filled.Share" Color="Color.Info" Variant="Variant.Outlined" />
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mt-3 mb-2">MudFab (Floating Action)</MudText>
+    <MudStack Row Spacing="2">
+        <MudFab Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" />
+        <MudFab Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Edit" Label="Edit" />
+        <MudFab Color="Color.Success" StartIcon="@Icons.Material.Filled.Check" Size="Size.Small" />
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mt-3 mb-2">MudToggleIconButton</MudText>
+    <MudToggleIconButton @bind-Toggled="_toggledFavorite"
+                         Icon="@Icons.Material.Outlined.FavoriteBorder"
+                         ToggledIcon="@Icons.Material.Filled.Favorite"
+                         Color="Color.Default"
+                         ToggledColor="Color.Error"
+                         Title="Add to favorites"
+                         ToggledTitle="Remove from favorites" />
+
+    <MudText Typo="Typo.subtitle2" Class="mt-3 mb-2">MudButtonGroup</MudText>
+    <MudButtonGroup Color="Color.Primary" Variant="Variant.Outlined">
+        <MudButton>One</MudButton>
+        <MudButton>Two</MudButton>
+        <MudButton>Three</MudButton>
+    </MudButtonGroup>
+</MudPaper>
+
+<!-- ===================== INPUTS ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.Input" Class="mr-2" />Inputs &amp; Forms</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid Spacing="3">
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudTextField</MudText>
+            <MudTextField @bind-Value="_textValue" Label="Standard" Variant="Variant.Outlined" Class="mb-2" />
+            <MudTextField @bind-Value="_textValue" Label="Filled Variant" Variant="Variant.Filled" Class="mb-2" />
+            <MudTextField @bind-Value="_textValue" Label="With Adornment" Variant="Variant.Outlined"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" Class="mb-2" />
+            <MudTextField @bind-Value="_passwordValue" Label="Password" Variant="Variant.Outlined"
+                          InputType="@_passwordInputType"
+                          Adornment="Adornment.End"
+                          AdornmentIcon="@_passwordIcon"
+                          OnAdornmentClick="TogglePasswordVisibility" Class="mb-2" />
+            <MudTextField @bind-Value="_textValue" Label="Multi-line" Variant="Variant.Outlined" Lines="3" Class="mb-2" />
+            <MudTextField @bind-Value="_textValue" Label="Disabled" Variant="Variant.Outlined" Disabled Class="mb-2" />
+            <MudTextField @bind-Value="_textValue" Label="Read Only" Variant="Variant.Outlined" ReadOnly />
+        </MudItem>
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudNumericField, MudSelect &amp; More</MudText>
+            <MudNumericField @bind-Value="_numericValue" Label="Numeric Field" Variant="Variant.Outlined" Class="mb-2" />
+            <MudSelect @bind-Value="_selectedFruit" Label="Select Fruit" Variant="Variant.Outlined" Class="mb-2">
+                <MudSelectItem Value="@("Apple")">Apple</MudSelectItem>
+                <MudSelectItem Value="@("Banana")">Banana</MudSelectItem>
+                <MudSelectItem Value="@("Cherry")">Cherry</MudSelectItem>
+                <MudSelectItem Value="@("Mango")">Mango</MudSelectItem>
+            </MudSelect>
+            <MudAutocomplete T="string" @bind-Value="_autoValue" Label="Autocomplete Country"
+                             Variant="Variant.Outlined" SearchFunc="SearchCountries" Class="mb-2" />
+            <MudDatePicker @bind-Date="_selectedDate" Label="Date Picker" Variant="Variant.Outlined" Class="mb-2" />
+            <MudTimePicker @bind-Time="_selectedTime" Label="Time Picker" Variant="Variant.Outlined" Class="mb-2" />
+            <MudDateRangePicker @bind-DateRange="_selectedDateRange" Label="Date Range" Variant="Variant.Outlined" Class="mb-2" />
+            <MudColorPicker @bind-Text="_colorValue" Label="Color Picker" Variant="Variant.Outlined" />
+        </MudItem>
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">Checkboxes, Switches &amp; Radio</MudText>
+            <MudCheckBox @bind-Value="_checked1" Label="Checkbox Default" />
+            <MudCheckBox @bind-Value="_checked2" Label="Checkbox Primary" Color="Color.Primary" />
+            <MudCheckBox @bind-Value="_checked3" Label="Checkbox Error" Color="Color.Error" />
+            <MudCheckBox Value="false" Label="Disabled Checkbox" Disabled />
+            <MudDivider Class="my-2" />
+            <MudSwitch @bind-Value="_switch1" Label="Switch Default" />
+            <MudSwitch @bind-Value="_switch2" Label="Switch Primary" Color="Color.Primary" />
+            <MudSwitch @bind-Value="_switch3" Label="Switch Success" Color="Color.Success" />
+            <MudDivider Class="my-2" />
+            <MudRadioGroup @bind-Value="_radioValue">
+                <MudRadio Value="@("Option A")" Color="Color.Primary">Option A</MudRadio>
+                <MudRadio Value="@("Option B")" Color="Color.Secondary">Option B</MudRadio>
+                <MudRadio Value="@("Option C")" Color="Color.Tertiary">Option C</MudRadio>
+            </MudRadioGroup>
+        </MudItem>
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">Slider, Rating &amp; File Upload</MudText>
+            <MudText Class="mb-1">Slider: @_sliderValue</MudText>
+            <MudSlider @bind-Value="_sliderValue" Min="0" Max="100" Step="5" Color="Color.Primary" Class="mb-3" />
+            <MudText Class="mb-1">Range Slider: @_rangeSliderMin - @_rangeSliderMax</MudText>
+            <MudRangeSlider T="double"
+                            Value="_rangeSliderMin"
+                            ValueChanged="@((double v) => _rangeSliderMin = v)"
+                            UpperValue="_rangeSliderMax"
+                            UpperValueChanged="@((double v) => _rangeSliderMax = v)"
+                            Min="0" Max="100" Class="mb-3" />
+            <MudText Class="mb-1">Rating: @_ratingValue / 5</MudText>
+            <MudRating @bind-SelectedValue="_ratingValue" MaxValue="5" Class="mb-3" />
+            <MudFileUpload T="IBrowserFile" @bind-Files="_uploadedFile">
+                <ActivatorContent>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Upload">
+                        Upload File
+                    </MudButton>
+                </ActivatorContent>
+            </MudFileUpload>
+        </MudItem>
+    </MudGrid>
+
+    <MudDivider Class="my-4" />
+    <MudText Typo="Typo.subtitle2" Class="mb-3">MudForm with Validation</MudText>
+    <MudForm @ref="_form" @bind-IsValid="_formIsValid">
+        <MudGrid Spacing="2">
+            <MudItem xs="12" sm="6">
+                <MudTextField @bind-Value="_formName" Label="Full Name" Variant="Variant.Outlined"
+                              Required RequiredError="Name is required" />
+            </MudItem>
+            <MudItem xs="12" sm="6">
+                <MudTextField @bind-Value="_formEmail" Label="Email" Variant="Variant.Outlined"
+                              Required RequiredError="Email is required"
+                              Validation="@(new Func<string, string?>(ValidateEmail))" />
+            </MudItem>
+            <MudItem xs="12">
+                <MudStack Row Spacing="2">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@SubmitForm">Submit</MudButton>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Secondary" OnClick="@ResetForm">Reset</MudButton>
+                </MudStack>
+            </MudItem>
+        </MudGrid>
+    </MudForm>
+</MudPaper>
+
+<!-- ===================== TABLE ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.TableChart" Class="mr-2" />Data Table</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudTable Items="@_tableData" Dense Hover Bordered Striped
+              @bind-SelectedItem="_selectedTableItem"
+              Filter="@(item => FilterTable(item, _tableSearch))"
+              SortLabel="Sort By">
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">Users</MudText>
+            <MudSpacer />
+            <MudTextField @bind-Value="_tableSearch" Placeholder="Search" Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0" />
+        </ToolBarContent>
+        <HeaderContent>
+            <MudTh><MudTableSortLabel SortBy="new Func<TableRow, object>(x => x.Id)">ID</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<TableRow, object>(x => x.Name)">Name</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<TableRow, object>(x => x.Role)">Role</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<TableRow, object>(x => x.Status)">Status</MudTableSortLabel></MudTh>
+            <MudTh>Score</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="ID">@context.Id</MudTd>
+            <MudTd DataLabel="Name">
+                <MudStack Row AlignItems="AlignItems.Center" Spacing="2">
+                    <MudAvatar Color="@context.AvatarColor" Size="Size.Small">@context.Name[0]</MudAvatar>
+                    @context.Name
+                </MudStack>
+            </MudTd>
+            <MudTd DataLabel="Role">@context.Role</MudTd>
+            <MudTd DataLabel="Status">
+                <MudChip T="string" Color="@(context.Status == "Active" ? Color.Success : Color.Default)" Size="Size.Small">
+                    @context.Status
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Score">
+                <MudProgressLinear Value="@context.Score" Max="100" Color="Color.Primary" Rounded Class="my-1" Style="height:8px" />
+                <MudText Typo="Typo.caption">@context.Score%</MudText>
+            </MudTd>
+            <MudTd>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Primary" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" />
+            </MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager />
+        </PagerContent>
+    </MudTable>
+</MudPaper>
+
+<!-- ===================== DATA GRID ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.GridOn" Class="mr-2" />Data Grid</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudDataGrid T="TableRow" Items="@_tableData" Filterable Sortable Groupable QuickFilter="@QuickFilterDataGrid"
+                 Dense Hover Bordered>
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">Data Grid</MudText>
+            <MudSpacer />
+            <MudTextField @bind-Value="_dataGridSearch" Placeholder="Quick filter…"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" />
+        </ToolBarContent>
+        <Columns>
+            <PropertyColumn Property="x => x.Id" Title="ID" Sortable="true" />
+            <PropertyColumn Property="x => x.Name" Title="Name" Sortable="true" Filterable="true" />
+            <PropertyColumn Property="x => x.Role" Title="Role" Sortable="true" Filterable="true" />
+            <PropertyColumn Property="x => x.Status" Title="Status" Sortable="true" />
+            <PropertyColumn Property="x => x.Score" Title="Score" Sortable="true" />
+            <TemplateColumn Title="Actions" CellClass="d-flex justify-end">
+                <CellTemplate>
+                    <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Primary" />
+                    <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" />
+                </CellTemplate>
+            </TemplateColumn>
+        </Columns>
+        <PagerContent>
+            <MudDataGridPager T="TableRow" />
+        </PagerContent>
+    </MudDataGrid>
+</MudPaper>
+
+<!-- ===================== CARDS ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.CreditCard" Class="mr-2" />Cards</MudText>
+<MudGrid Spacing="3" Class="mb-4">
+    <MudItem xs="12" sm="6" md="4">
+        <MudCard Elevation="3">
+            <MudCardMedia Image="https://picsum.photos/seed/card1/400/200" Height="180" />
+            <MudCardContent>
+                <MudText Typo="Typo.h6">Beautiful Landscape</MudText>
+                <MudText Typo="Typo.body2" Class="mud-text-secondary">A stunning view of nature captured in perfect light.</MudText>
+            </MudCardContent>
+            <MudCardActions>
+                <MudButton Variant="Variant.Text" Color="Color.Primary">Learn More</MudButton>
+                <MudSpacer />
+                <MudIconButton Icon="@Icons.Material.Filled.Favorite" Color="Color.Error" />
+                <MudIconButton Icon="@Icons.Material.Filled.Share" Color="Color.Default" />
+            </MudCardActions>
+        </MudCard>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="4">
+        <MudCard Elevation="3">
+            <MudCardHeader>
+                <CardHeaderAvatar>
+                    <MudAvatar Color="Color.Secondary">J</MudAvatar>
+                </CardHeaderAvatar>
+                <CardHeaderContent>
+                    <MudText Typo="Typo.body1">John Doe</MudText>
+                    <MudText Typo="Typo.body2" Class="mud-text-secondary">Senior Developer</MudText>
+                </CardHeaderContent>
+                <CardHeaderActions>
+                    <MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Default" />
+                </CardHeaderActions>
+            </MudCardHeader>
+            <MudCardContent>
+                <MudText>Experienced in Blazor, .NET and cloud architecture. Passionate about clean code.</MudText>
+            </MudCardContent>
+            <MudCardActions>
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Message">Message</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="ml-2">Follow</MudButton>
+            </MudCardActions>
+        </MudCard>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="4">
+        <MudCard Elevation="3" Style="background: linear-gradient(135deg,#667eea,#764ba2); color:white">
+            <MudCardContent>
+                <MudIcon Icon="@Icons.Material.Filled.Analytics" Style="font-size:3rem;opacity:.8" Class="mb-2" />
+                <MudText Typo="Typo.h4" Style="color:white">8,240</MudText>
+                <MudText Typo="Typo.subtitle1" Style="color:rgba(255,255,255,.8)">Total Visitors</MudText>
+                <MudDivider Class="my-2" Style="border-color:rgba(255,255,255,.3)" />
+                <MudStack Row AlignItems="AlignItems.Center">
+                    <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Style="color:lightgreen" Size="Size.Small" />
+                    <MudText Typo="Typo.caption" Style="color:rgba(255,255,255,.9)">+12.5% from last month</MudText>
+                </MudStack>
+            </MudCardContent>
+        </MudCard>
+    </MudItem>
+</MudGrid>
+
+<!-- ===================== ALERTS & NOTIFICATIONS ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.Notifications" Class="mr-2" />Alerts &amp; Notifications</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudAlert Severity="Severity.Normal" Class="mb-2">This is a normal alert.</MudAlert>
+    <MudAlert Severity="Severity.Info" Class="mb-2">This is an informational alert.</MudAlert>
+    <MudAlert Severity="Severity.Success" Class="mb-2">Operation completed successfully!</MudAlert>
+    <MudAlert Severity="Severity.Warning" Class="mb-2">Please review your input before continuing.</MudAlert>
+    <MudAlert Severity="Severity.Error" Class="mb-2">An error occurred. Please try again.</MudAlert>
+    <MudAlert Severity="Severity.Info" ShowCloseIcon Class="mb-3">Dismissible info alert — click the X to close.</MudAlert>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">Snackbar (Toast Notifications)</MudText>
+    <MudStack Row Wrap="Wrap.Wrap" Spacing="2">
+        <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="@(() => ShowSnackbar("Saved successfully!", Severity.Success))">
+            Success Toast
+        </MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Error" OnClick="@(() => ShowSnackbar("Something went wrong!", Severity.Error))">
+            Error Toast
+        </MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Warning" OnClick="@(() => ShowSnackbar("Check your input.", Severity.Warning))">
+            Warning Toast
+        </MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Info" OnClick="@(() => ShowSnackbar("Update available.", Severity.Info))">
+            Info Toast
+        </MudButton>
+    </MudStack>
+</MudPaper>
+
+<!-- ===================== DIALOGS ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.OpenInNew" Class="mr-2" />Dialogs &amp; Menus</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudStack Row Wrap="Wrap.Wrap" Spacing="2">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenSimpleDialog">Open Dialog</MudButton>
+        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" OnClick="OpenScrollableDialog">Scrollable Dialog</MudButton>
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mt-4 mb-2">MudMenu &amp; MudPopover</MudText>
+    <MudStack Row Spacing="3">
+        <MudMenu Label="Action Menu" Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
+            <MudMenuItem Icon="@Icons.Material.Filled.Edit">Edit</MudMenuItem>
+            <MudMenuItem Icon="@Icons.Material.Filled.ContentCopy">Duplicate</MudMenuItem>
+            <MudDivider />
+            <MudMenuItem Icon="@Icons.Material.Filled.Delete" IconColor="Color.Error">Delete</MudMenuItem>
+        </MudMenu>
+        <MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Default">
+            <MudMenuItem>Profile</MudMenuItem>
+            <MudMenuItem>Settings</MudMenuItem>
+            <MudMenuItem>Logout</MudMenuItem>
+        </MudMenu>
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mt-4 mb-2">MudTooltip</MudText>
+    <MudStack Row Spacing="2">
+        <MudTooltip Text="This is a tooltip on top" Placement="Placement.Top">
+            <MudButton Variant="Variant.Outlined">Hover Me (Top)</MudButton>
+        </MudTooltip>
+        <MudTooltip Text="Bottom tooltip" Placement="Placement.Bottom">
+            <MudButton Variant="Variant.Outlined">Hover Me (Bottom)</MudButton>
+        </MudTooltip>
+        <MudTooltip Text="Left tooltip" Placement="Placement.Left">
+            <MudButton Variant="Variant.Outlined">Hover Me (Left)</MudButton>
+        </MudTooltip>
+        <MudTooltip Text="Right tooltip" Placement="Placement.Right">
+            <MudButton Variant="Variant.Outlined">Hover Me (Right)</MudButton>
+        </MudTooltip>
+    </MudStack>
+</MudPaper>
+
+<!-- ===================== NAVIGATION ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.Navigation" Class="mr-2" />Navigation Components</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudTabs</MudText>
+    <MudTabs Elevation="2" Rounded Centered Color="Color.Primary" Class="mb-4">
+        <MudTabPanel Text="Dashboard" Icon="@Icons.Material.Filled.Dashboard">
+            <MudText Class="pa-4">📊 Dashboard content goes here.</MudText>
+        </MudTabPanel>
+        <MudTabPanel Text="Analytics" Icon="@Icons.Material.Filled.BarChart">
+            <MudText Class="pa-4">📈 Analytics charts and metrics.</MudText>
+        </MudTabPanel>
+        <MudTabPanel Text="Settings" Icon="@Icons.Material.Filled.Settings">
+            <MudText Class="pa-4">⚙️ Settings panel content.</MudText>
+        </MudTabPanel>
+        <MudTabPanel Text="Disabled" Icon="@Icons.Material.Filled.Block" Disabled>
+            <MudText Class="pa-4">This tab is disabled.</MudText>
+        </MudTabPanel>
+    </MudTabs>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudBreadcrumbs</MudText>
+    <MudBreadcrumbs Items="_breadcrumbs" Separator=">" Class="mb-3" />
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudStepper</MudText>
+    <MudStepper @bind-ActiveIndex="_stepperIndex" Class="mb-3">
+        <ChildContent>
+            <MudStep Title="Account" Icon="@Icons.Material.Filled.AccountCircle">
+                <MudText Class="pa-2">Enter your account details.</MudText>
+            </MudStep>
+            <MudStep Title="Profile" Icon="@Icons.Material.Filled.Person">
+                <MudText Class="pa-2">Complete your profile information.</MudText>
+            </MudStep>
+            <MudStep Title="Confirm" Icon="@Icons.Material.Filled.Check">
+                <MudText Class="pa-2">Review and confirm your details.</MudText>
+            </MudStep>
+        </ChildContent>
+    </MudStepper>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudPagination</MudText>
+    <MudPagination @bind-Selected="_currentPage" Count="10" Color="Color.Primary" ShowFirstButton ShowLastButton />
+</MudPaper>
+
+<!-- ===================== LAYOUT ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.ViewModule" Class="mr-2" />Layout &amp; Containers</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudGrid</MudText>
+    <MudGrid Spacing="2" Class="mb-4">
+        @for (int i = 1; i <= 12; i++)
+        {
+            var label = i;
+            <MudItem xs="12" sm="6" md="4" lg="3">
+                <MudPaper Class="pa-2 mud-theme-primary" Elevation="0">
+                    <MudText Align="Align.Center">xs=12 sm=6 md=4 lg=3</MudText>
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudExpansionPanels</MudText>
+    <MudExpansionPanels MultiExpansion Class="mb-4">
+        <MudExpansionPanel Text="Panel 1 – General Information" Icon="@Icons.Material.Filled.Info">
+            <MudText>This is the content for Panel 1. You can put anything here.</MudText>
+        </MudExpansionPanel>
+        <MudExpansionPanel Text="Panel 2 – Advanced Settings" Icon="@Icons.Material.Filled.Tune">
+            <MudText>Advanced settings content goes here with more complex controls.</MudText>
+        </MudExpansionPanel>
+        <MudExpansionPanel Text="Panel 3 – Notifications" Icon="@Icons.Material.Filled.Notifications" IsExpanded>
+            <MudText>This panel starts expanded by default.</MudText>
+        </MudExpansionPanel>
+    </MudExpansionPanels>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudDivider &amp; MudSpacer</MudText>
+    <MudStack>
+        <MudText>Item above divider</MudText>
+        <MudDivider />
+        <MudText>Item below divider</MudText>
+        <MudDivider DividerType="DividerType.Middle" />
+        <MudText>Item after middle divider</MudText>
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mt-3 mb-2">MudDrawer (mini preview)</MudText>
+    <MudPaper Outlined Class="pa-3" Style="height:160px;overflow:hidden;position:relative">
+        <MudText Typo="Typo.caption" Class="mud-text-secondary">Drawer is part of the main layout (left side navigation).</MudText>
+    </MudPaper>
+</MudPaper>
+
+<!-- ===================== FEEDBACK & PROGRESS ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.Loop" Class="mr-2" />Feedback &amp; Progress</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid Spacing="4">
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudProgressLinear</MudText>
+            <MudProgressLinear Color="Color.Primary" Value="70" Class="mb-2" />
+            <MudProgressLinear Color="Color.Secondary" Value="45" Rounded Class="mb-2" />
+            <MudProgressLinear Color="Color.Success" Value="90" Striped Class="mb-2" />
+            <MudProgressLinear Color="Color.Warning" Value="30" Rounded Striped Class="mb-2" />
+            <MudProgressLinear Color="Color.Info" Indeterminate Class="mb-2" />
+            <MudProgressLinear Color="Color.Primary" Value="@_progressValue" Max="100" Rounded Class="mb-1">
+                <MudText Typo="Typo.subtitle2">@_progressValue%</MudText>
+            </MudProgressLinear>
+            <MudSlider @bind-Value="_progressValue" Min="0" Max="100" Step="1" Color="Color.Primary" />
+        </MudItem>
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudProgressCircular</MudText>
+            <MudStack Row Wrap="Wrap.Wrap" Spacing="3" AlignItems="AlignItems.Center">
+                <MudProgressCircular Color="Color.Primary" Value="70" />
+                <MudProgressCircular Color="Color.Secondary" Value="45" Size="Size.Large" />
+                <MudProgressCircular Color="Color.Success" Indeterminate />
+                <MudProgressCircular Color="Color.Error" Indeterminate Size="Size.Large" />
+                <MudProgressCircular Color="Color.Warning" Value="@_progressValue" Size="Size.Large">
+                    <MudText Typo="Typo.caption">@_progressValue%</MudText>
+                </MudProgressCircular>
+            </MudStack>
+            <MudText Typo="Typo.subtitle2" Class="mt-4 mb-2">MudSkeleton</MudText>
+            <MudStack Spacing="1">
+                <MudSkeleton Animation="Animation.Wave" />
+                <MudSkeleton Animation="Animation.Wave" Width="80%" />
+                <MudSkeleton SkeletonType="SkeletonType.Circle" Width="50px" Height="50px" />
+                <MudSkeleton SkeletonType="SkeletonType.Rectangle" Width="100%" Height="120px" />
+            </MudStack>
+        </MudItem>
+        <MudItem xs="12">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudOverlay &amp; MudLoadingButton</MudText>
+            <MudStack Row Spacing="2">
+                <MudLoadingButton Variant="Variant.Filled" Color="Color.Primary"
+                                  Loading="_isLoading" OnClick="SimulateLoading" LoadingAdornment="Adornment.Start">
+                    @(_isLoading ? "Loading..." : "Click to Load")
+                </MudLoadingButton>
+                <MudButton Variant="Variant.Outlined" OnClick="ToggleOverlay">Toggle Overlay</MudButton>
+            </MudStack>
+            @if (_showOverlay)
+            {
+                <MudOverlay Visible="_showOverlay" OnClick="ToggleOverlay" DarkBackground>
+                    <MudProgressCircular Color="Color.Info" Indeterminate Size="Size.Large" />
+                </MudOverlay>
+            }
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+<!-- ===================== DATA DISPLAY ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.DataUsage" Class="mr-2" />Data Display</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudChip &amp; MudChipSet</MudText>
+    <MudChipSet T="string" @bind-SelectedValues="_selectedChips" MultiSelection Class="mb-3">
+        <MudChip Value="@("blazor")" Color="Color.Primary">Blazor</MudChip>
+        <MudChip Value="@("dotnet")" Color="Color.Secondary">.NET</MudChip>
+        <MudChip Value="@("csharp")" Color="Color.Success">C#</MudChip>
+        <MudChip Value="@("webassembly")" Color="Color.Info">WebAssembly</MudChip>
+        <MudChip Value="@("mudblazor")" Color="Color.Warning">MudBlazor</MudChip>
+    </MudChipSet>
+    <MudText Typo="Typo.caption" Class="mud-text-secondary">Selected: @string.Join(", ", _selectedChips ?? Enumerable.Empty<string>())</MudText>
+
+    <MudDivider Class="my-3" />
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudAvatar &amp; MudAvatarGroup</MudText>
+    <MudAvatarGroup Max="5" Spacing="3" Class="mb-3">
+        <MudAvatar Color="Color.Primary">A</MudAvatar>
+        <MudAvatar Color="Color.Secondary">B</MudAvatar>
+        <MudAvatar Color="Color.Success">C</MudAvatar>
+        <MudAvatar Color="Color.Warning">D</MudAvatar>
+        <MudAvatar Color="Color.Error">E</MudAvatar>
+        <MudAvatar Color="Color.Info">F</MudAvatar>
+        <MudAvatar Color="Color.Dark">G</MudAvatar>
+    </MudAvatarGroup>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudBadge</MudText>
+    <MudStack Row Spacing="4" Class="mb-3">
+        <MudBadge Content="@((object)5)" Color="Color.Error" Overlap>
+            <MudIconButton Icon="@Icons.Material.Filled.Mail" Color="Color.Default" />
+        </MudBadge>
+        <MudBadge Content="@_badge99Plus" Color="Color.Primary" Overlap>
+            <MudIconButton Icon="@Icons.Material.Filled.Notifications" Color="Color.Default" />
+        </MudBadge>
+        <MudBadge Dot Color="Color.Success" Origin="Origin.BottomRight" Overlap>
+            <MudAvatar Color="Color.Secondary">U</MudAvatar>
+        </MudBadge>
+    </MudStack>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudList</MudText>
+    <MudList T="string" Dense Class="mb-3" Style="max-width:400px">
+        <MudListSubheader>Recent Activity</MudListSubheader>
+        <MudListItem Icon="@Icons.Material.Filled.CheckCircle" IconColor="Color.Success" Text="Deployment completed" />
+        <MudListItem Icon="@Icons.Material.Filled.Warning" IconColor="Color.Warning" Text="High CPU usage detected" />
+        <MudListItem Icon="@Icons.Material.Filled.Info" IconColor="Color.Info" Text="New user registered" />
+        <MudDivider />
+        <MudListItem Icon="@Icons.Material.Filled.Error" IconColor="Color.Error" Text="Service temporarily unavailable" />
+    </MudList>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudTimeline</MudText>
+    <MudTimeline TimelineOrientation="TimelineOrientation.Horizontal" Class="mb-3">
+        <MudTimelineItem Color="Color.Success" Icon="@Icons.Material.Filled.Check" Size="Size.Medium">
+            <ItemContent><MudText Typo="Typo.body2">Ordered</MudText></ItemContent>
+        </MudTimelineItem>
+        <MudTimelineItem Color="Color.Info" Icon="@Icons.Material.Filled.LocalShipping" Size="Size.Medium">
+            <ItemContent><MudText Typo="Typo.body2">Shipped</MudText></ItemContent>
+        </MudTimelineItem>
+        <MudTimelineItem Color="Color.Warning" Icon="@Icons.Material.Filled.Store" Size="Size.Medium">
+            <ItemContent><MudText Typo="Typo.body2">In Transit</MudText></ItemContent>
+        </MudTimelineItem>
+        <MudTimelineItem Color="Color.Error" Variant="Variant.Outlined" Icon="@Icons.Material.Filled.Home" Size="Size.Medium">
+            <ItemContent><MudText Typo="Typo.body2">Delivered</MudText></ItemContent>
+        </MudTimelineItem>
+    </MudTimeline>
+
+    <MudText Typo="Typo.subtitle2" Class="mb-2">MudTreeView</MudText>
+    <MudTreeView T="string" Style="max-width:350px" Dense>
+        <MudTreeViewItem Value="@("src")" Text="src" Icon="@Icons.Material.Filled.Folder" IconColor="Color.Warning">
+            <MudTreeViewItem Value="@("Pages")" Text="Pages" Icon="@Icons.Material.Filled.Folder" IconColor="Color.Warning">
+                <MudTreeViewItem Value="@("Home.razor")" Text="Home.razor" Icon="@Icons.Material.Filled.InsertDriveFile" IconColor="Color.Info" />
+                <MudTreeViewItem Value="@("Demo.razor")" Text="Demo.razor" Icon="@Icons.Material.Filled.InsertDriveFile" IconColor="Color.Info" />
+            </MudTreeViewItem>
+            <MudTreeViewItem Value="@("Layout")" Text="Layout" Icon="@Icons.Material.Filled.Folder" IconColor="Color.Warning">
+                <MudTreeViewItem Value="@("MainLayout.razor")" Text="MainLayout.razor" Icon="@Icons.Material.Filled.InsertDriveFile" IconColor="Color.Info" />
+            </MudTreeViewItem>
+        </MudTreeViewItem>
+    </MudTreeView>
+</MudPaper>
+
+<!-- ===================== TYPOGRAPHY ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.TextFields" Class="mr-2" />Typography</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudText Typo="Typo.h1">h1 – Display Heading</MudText>
+    <MudText Typo="Typo.h2">h2 – Large Heading</MudText>
+    <MudText Typo="Typo.h3">h3 – Medium Heading</MudText>
+    <MudText Typo="Typo.h4">h4 – Sub Heading</MudText>
+    <MudText Typo="Typo.h5">h5 – Small Heading</MudText>
+    <MudText Typo="Typo.h6">h6 – Tiny Heading</MudText>
+    <MudText Typo="Typo.subtitle1">Subtitle 1 — supporting text</MudText>
+    <MudText Typo="Typo.subtitle2">Subtitle 2 — supporting text</MudText>
+    <MudText Typo="Typo.body1">Body 1 — The quick brown fox jumps over the lazy dog.</MudText>
+    <MudText Typo="Typo.body2">Body 2 — The quick brown fox jumps over the lazy dog.</MudText>
+    <MudText Typo="Typo.button">Button Text</MudText>
+    <MudText Typo="Typo.caption">Caption — Small descriptive text</MudText>
+    <MudText Typo="Typo.overline">Overline Text</MudText>
+    <MudDivider Class="my-2" />
+    <MudText Color="Color.Primary">Primary Color</MudText>
+    <MudText Color="Color.Secondary">Secondary Color</MudText>
+    <MudText Color="Color.Success">Success Color</MudText>
+    <MudText Color="Color.Warning">Warning Color</MudText>
+    <MudText Color="Color.Error">Error Color</MudText>
+    <MudText Color="Color.Info">Info Color</MudText>
+    <MudHighlighter Text="The quick brown fox jumps over the lazy dog" HighlightedText="fox" />
+</MudPaper>
+
+<!-- ===================== ICONS ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.EmojiSymbols" Class="mr-2" />Icons</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid Spacing="2">
+        @foreach (var (icon, label, color) in _iconSamples)
+        {
+            <MudItem xs="6" sm="4" md="3" lg="2">
+                <MudStack AlignItems="AlignItems.Center" Spacing="1">
+                    <MudIcon Icon="@icon" Color="@color" Size="Size.Large" />
+                    <MudText Typo="Typo.caption" Align="Align.Center">@label</MudText>
+                </MudStack>
+            </MudItem>
+        }
+    </MudGrid>
+</MudPaper>
+
+<!-- ===================== CHART ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.BarChart" Class="mr-2" />Charts</MudText>
+<MudGrid Spacing="3" Class="mb-4">
+    <MudItem xs="12" md="6">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudText Typo="Typo.subtitle1" Class="mb-3">Line Chart — Monthly Sales</MudText>
+            <MudChart T="double" ChartType="ChartType.Line"
+                      ChartSeries="@_lineSeries"
+                      XAxisLabels="@_chartMonths"
+                      Width="100%" Height="300px"
+                      ChartOptions="@_chartOptions" />
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" md="6">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudText Typo="Typo.subtitle1" Class="mb-3">Bar Chart — Revenue</MudText>
+            <MudChart T="double" ChartType="ChartType.Bar"
+                      ChartSeries="@_barSeries"
+                      XAxisLabels="@_chartMonths"
+                      Width="100%" Height="300px"
+                      ChartOptions="@_chartOptions" />
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" md="6">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudText Typo="Typo.subtitle1" Class="mb-3">Pie Chart — Market Share</MudText>
+            <MudChart T="double" ChartType="ChartType.Pie"
+                      InputData="@_pieData"
+                      InputLabels="@_pieLabels"
+                      Width="100%" Height="300px" />
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" md="6">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudText Typo="Typo.subtitle1" Class="mb-3">Donut Chart — Resource Usage</MudText>
+            <MudChart T="double" ChartType="ChartType.Donut"
+                      InputData="@_donutData"
+                      InputLabels="@_donutLabels"
+                      Width="100%" Height="300px" />
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+<!-- ===================== MISC ===================== -->
+<MudText Typo="Typo.h5" Class="mt-6 mb-3"><MudIcon Icon="@Icons.Material.Filled.Widgets" Class="mr-2" />Miscellaneous</MudText>
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid Spacing="3">
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudScrollToTop</MudText>
+            <MudScrollToTop>
+                <MudFab Color="Color.Primary" StartIcon="@Icons.Material.Filled.ArrowUpward" />
+            </MudScrollToTop>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">Scroll-to-top FAB appears at bottom-right when you scroll down.</MudText>
+
+            <MudText Typo="Typo.subtitle2" Class="mt-3 mb-2">MudPaper Elevations</MudText>
+            <MudStack Spacing="2">
+                @foreach (int e in new[] { 0, 1, 3, 6, 12, 24 })
+                {
+                    <MudPaper Elevation="@e" Class="pa-2">
+                        <MudText Typo="Typo.caption">Elevation = @e</MudText>
+                    </MudPaper>
+                }
+            </MudStack>
+        </MudItem>
+        <MudItem xs="12" sm="6">
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudSwipeArea</MudText>
+            <MudPaper Outlined Class="pa-4 mb-3">
+                <MudText Typo="Typo.body2" Class="mud-text-secondary">MudSwipeArea detects touch swipe gestures.</MudText>
+            </MudPaper>
+
+            <MudText Typo="Typo.subtitle2" Class="mb-2">MudLink</MudText>
+            <MudStack Spacing="1">
+                <MudLink Href="https://mudblazor.com" Target="_blank" Typo="Typo.body1">MudBlazor Docs ↗</MudLink>
+                <MudLink Href="#" Color="Color.Secondary">Secondary Link</MudLink>
+                <MudLink Href="#" Color="Color.Success" Underline="Underline.Always">Always Underlined</MudLink>
+                <MudLink Href="#" Color="Color.Error" Underline="Underline.None">No Underline</MudLink>
+            </MudStack>
+
+            <MudText Typo="Typo.subtitle2" Class="mt-3 mb-2">MudStack Layouts</MudText>
+            <MudStack Row Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-2">
+                <MudChip T="string" Color="Color.Primary">Left</MudChip>
+                <MudChip T="string" Color="Color.Secondary">Center</MudChip>
+                <MudChip T="string" Color="Color.Success">Right</MudChip>
+            </MudStack>
+            <MudStack Spacing="1">
+                <MudChip T="string" Color="Color.Info">Top</MudChip>
+                <MudChip T="string" Color="Color.Warning">Middle</MudChip>
+                <MudChip T="string" Color="Color.Error">Bottom</MudChip>
+            </MudStack>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+<!-- ===================== DIALOG DEFINITIONS ===================== -->
+<MudDialog @bind-Visible="_dialogOpen" Options="_dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6"><MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />Simple Dialog</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText>This is a simple MudDialog example. You can place any content here including forms, tables, and more.</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _dialogOpen = false)" Variant="Variant.Outlined">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="@(() => _dialogOpen = false)">Confirm</MudButton>
+    </DialogActions>
+</MudDialog>
+
+<MudDialog @bind-Visible="_scrollDialogOpen">
+    <TitleContent>
+        <MudText Typo="Typo.h6">Scrollable Dialog</MudText>
+    </TitleContent>
+    <DialogContent>
+        @for (int i = 1; i <= 20; i++)
+        {
+            <MudText Class="mb-2">Line @i — Lorem ipsum dolor sit amet, consectetur adipiscing elit.</MudText>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="@(() => _scrollDialogOpen = false)">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    // ── Button state ──────────────────────────────────────────────────────────
+    private bool _toggledFavorite;
+    private readonly object _badge99Plus = "99+";
+
+    // ── Input state ───────────────────────────────────────────────────────────
+    private string _textValue = "Sample text";
+    private string _passwordValue = string.Empty;
+    private InputType _passwordInputType = InputType.Password;
+    private string _passwordIcon = Icons.Material.Filled.VisibilityOff;
+    private double _numericValue = 42;
+    private string _selectedFruit = "Apple";
+    private string _autoValue = string.Empty;
+    private DateTime? _selectedDate = DateTime.Today;
+    private TimeSpan? _selectedTime = TimeSpan.FromHours(9);
+    private DateRange _selectedDateRange = new(DateTime.Today, DateTime.Today.AddDays(7));
+    private string _colorValue = "#7C4DFF";
+    private bool _checked1 = true;
+    private bool _checked2;
+    private bool _checked3 = true;
+    private bool _switch1 = true;
+    private bool _switch2;
+    private bool _switch3 = true;
+    private string _radioValue = "Option A";
+    private double _sliderValue = 40;
+    private double _rangeSliderMin = 20;
+    private double _rangeSliderMax = 75;
+    private int _ratingValue = 3;
+    private IBrowserFile? _uploadedFile;
+
+    // ── Form ──────────────────────────────────────────────────────────────────
+    private MudForm _form = default!;
+    private bool _formIsValid;
+    private string _formName = string.Empty;
+    private string _formEmail = string.Empty;
+
+    // ── Table ─────────────────────────────────────────────────────────────────
+    private string _tableSearch = string.Empty;
+    private string _dataGridSearch = string.Empty;
+    private TableRow? _selectedTableItem;
+
+    // ── Progress ──────────────────────────────────────────────────────────────
+    private int _progressValue = 65;
+    private bool _isLoading;
+    private bool _showOverlay;
+
+    // ── Chips ─────────────────────────────────────────────────────────────────
+    private IReadOnlyCollection<string>? _selectedChips;
+
+    // ── Navigation ────────────────────────────────────────────────────────────
+    private int _currentPage = 1;
+    private int _stepperIndex = 0;
+
+    // ── Dialogs ───────────────────────────────────────────────────────────────
+    private bool _dialogOpen;
+    private bool _scrollDialogOpen;
+    private DialogOptions _dialogOptions = new() { MaxWidth = MaxWidth.Small, FullWidth = true };
+
+    // ── Snackbar ──────────────────────────────────────────────────────────────
+    [Inject] private ISnackbar Snackbar { get; set; } = default!;
+
+    // ── Breadcrumbs ───────────────────────────────────────────────────────────
+    private List<BreadcrumbItem> _breadcrumbs = new()
+    {
+        new("Home", href: "/", icon: Icons.Material.Filled.Home),
+        new("Components", href: null, disabled: false),
+        new("Demo Page", href: null, disabled: true),
+    };
+
+    // ── Countries for autocomplete ────────────────────────────────────────────
+    private static readonly string[] Countries =
+    {
+        "Afghanistan", "Albania", "Algeria", "Argentina", "Australia",
+        "Austria", "Belgium", "Brazil", "Canada", "Chile", "China",
+        "Colombia", "Czech Republic", "Denmark", "Egypt", "Finland",
+        "France", "Germany", "Greece", "Hungary", "India", "Indonesia",
+        "Iran", "Iraq", "Ireland", "Israel", "Italy", "Japan", "Jordan",
+        "Kenya", "Mexico", "Netherlands", "New Zealand", "Nigeria",
+        "Norway", "Pakistan", "Philippines", "Poland", "Portugal",
+        "Romania", "Russia", "Saudi Arabia", "South Africa", "South Korea",
+        "Spain", "Sweden", "Switzerland", "Turkey", "Ukraine",
+        "United Kingdom", "United States", "Vietnam"
+    };
+
+    private Task<IEnumerable<string>> SearchCountries(string value, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return Task.FromResult(Countries.Take(10));
+        return Task.FromResult(
+            Countries.Where(c => c.Contains(value, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    // ── Table data ────────────────────────────────────────────────────────────
+    private static readonly List<TableRow> _tableData = new()
+    {
+        new(1,  "Alice Johnson",  "Admin",     "Active",   92, Color.Primary),
+        new(2,  "Bob Smith",      "Developer", "Active",   78, Color.Secondary),
+        new(3,  "Carol White",    "Designer",  "Inactive", 55, Color.Success),
+        new(4,  "David Brown",    "Manager",   "Active",   88, Color.Warning),
+        new(5,  "Eva Martinez",   "QA",        "Active",   73, Color.Info),
+        new(6,  "Frank Lee",      "DevOps",    "Inactive", 41, Color.Error),
+        new(7,  "Grace Kim",      "Developer", "Active",   95, Color.Primary),
+        new(8,  "Henry Wilson",   "Analyst",   "Active",   67, Color.Secondary),
+        new(9,  "Iris Taylor",    "Designer",  "Active",   81, Color.Success),
+        new(10, "Jake Anderson",  "Developer", "Inactive", 34, Color.Dark),
+    };
+
+    private static bool FilterTable(TableRow row, string search) =>
+        string.IsNullOrWhiteSpace(search) ||
+        row.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+        row.Role.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+        row.Status.Contains(search, StringComparison.OrdinalIgnoreCase);
+
+    private Func<TableRow, bool> QuickFilterDataGrid => row =>
+        string.IsNullOrWhiteSpace(_dataGridSearch) ||
+        row.Name.Contains(_dataGridSearch, StringComparison.OrdinalIgnoreCase) ||
+        row.Role.Contains(_dataGridSearch, StringComparison.OrdinalIgnoreCase);
+
+    // ── Icon samples ──────────────────────────────────────────────────────────
+    private static readonly (string Icon, string Label, Color Color)[] _iconSamples =
+    {
+        (Icons.Material.Filled.Home,          "Home",          Color.Primary),
+        (Icons.Material.Filled.Favorite,      "Favorite",      Color.Error),
+        (Icons.Material.Filled.Star,          "Star",          Color.Warning),
+        (Icons.Material.Filled.Settings,      "Settings",      Color.Default),
+        (Icons.Material.Filled.Search,        "Search",        Color.Info),
+        (Icons.Material.Filled.Notifications, "Notifications", Color.Secondary),
+        (Icons.Material.Filled.Email,         "Email",         Color.Primary),
+        (Icons.Material.Filled.Person,        "Person",        Color.Success),
+        (Icons.Material.Filled.Lock,          "Lock",          Color.Error),
+        (Icons.Material.Filled.Cloud,         "Cloud",         Color.Info),
+        (Icons.Material.Filled.Code,          "Code",          Color.Primary),
+        (Icons.Material.Filled.Brush,         "Brush",         Color.Secondary),
+        (Icons.Material.Filled.Dashboard,     "Dashboard",     Color.Warning),
+        (Icons.Material.Filled.Analytics,     "Analytics",     Color.Success),
+        (Icons.Material.Filled.ShoppingCart,  "Cart",          Color.Error),
+        (Icons.Material.Filled.Map,           "Map",           Color.Info),
+        (Icons.Material.Filled.Camera,        "Camera",        Color.Dark),
+        (Icons.Material.Filled.MusicNote,     "Music",         Color.Primary),
+    };
+
+    // ── Chart data ────────────────────────────────────────────────────────────
+    private static readonly string[] _chartMonths = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug" };
+
+    private readonly List<ChartSeries<double>> _lineSeries = new()
+    {
+        new() { Name = "Sales 2023",    Data = new[] { 42.0, 57, 63, 48, 75, 89, 72, 95 } },
+        new() { Name = "Sales 2024",    Data = new[] { 55.0, 70, 58, 82, 91, 78, 105, 112 } },
+    };
+
+    private readonly List<ChartSeries<double>> _barSeries = new()
+    {
+        new() { Name = "Revenue (k$)",  Data = new[] { 110.0, 130, 120, 145, 170, 160, 190, 210 } },
+        new() { Name = "Expenses (k$)", Data = new[] { 80.0,  95, 100, 110, 130, 120, 150, 165 } },
+    };
+
+    private readonly double[] _pieData   = { 35, 25, 20, 15, 5 };
+    private readonly string[] _pieLabels = { "Product A", "Product B", "Product C", "Product D", "Other" };
+    private readonly double[] _donutData   = { 45, 30, 15, 10 };
+    private readonly string[] _donutLabels = { "CPU", "Memory", "Disk", "Network" };
+
+    private readonly ChartOptions _chartOptions = new();
+
+    // ── Methods ───────────────────────────────────────────────────────────────
+    private void TogglePasswordVisibility()
+    {
+        if (_passwordInputType == InputType.Password)
+        {
+            _passwordInputType = InputType.Text;
+            _passwordIcon = Icons.Material.Filled.Visibility;
+        }
+        else
+        {
+            _passwordInputType = InputType.Password;
+            _passwordIcon = Icons.Material.Filled.VisibilityOff;
+        }
+    }
+
+    private string? ValidateEmail(string email)
+    {
+        if (string.IsNullOrWhiteSpace(email)) return "Email is required";
+        if (!email.Contains('@')) return "Invalid email address";
+        return null;
+    }
+
+    private async Task SubmitForm()
+    {
+        await _form.Validate();
+        if (_formIsValid)
+            Snackbar.Add($"Form submitted: {_formName} ({_formEmail})", Severity.Success);
+    }
+
+    private async Task ResetForm() => await _form.ResetAsync();
+
+    private void ShowSnackbar(string message, Severity severity) =>
+        Snackbar.Add(message, severity);
+
+    private void OpenSimpleDialog()    => _dialogOpen = true;
+    private void OpenScrollableDialog() => _scrollDialogOpen = true;
+
+    private async Task SimulateLoading()
+    {
+        _isLoading = true;
+        await Task.Delay(2000);
+        _isLoading = false;
+        Snackbar.Add("Loading complete!", Severity.Success);
+    }
+
+    private void ToggleOverlay() => _showOverlay = !_showOverlay;
+
+    // ── Models ────────────────────────────────────────────────────────────────
+    public record TableRow(int Id, string Name, string Role, string Status, int Score, Color AvatarColor);
+}
